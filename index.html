@@ -1,0 +1,1454 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mel & Kevin — Uma lembrança</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fff;
+    color:#526d78;
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+
+/* =========================================
+   FUNDO
+========================================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at 15% 20%,rgba(190,230,244,.22),transparent 30%),
+        radial-gradient(circle at 85% 75%,rgba(190,230,244,.18),transparent 32%);
+    z-index:-1;
+}
+
+/* =========================================
+   ABERTURA
+========================================= */
+
+#opening{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        radial-gradient(circle at center,#e9f8fd 0%,#f8fcfe 48%,#fff 100%);
+    transition:opacity 1.3s ease,visibility 1.3s ease;
+}
+
+#opening.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.opening-content{
+    text-align:center;
+}
+
+.opening-label{
+    font-size:9px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:#77aabd;
+    margin-bottom:35px;
+}
+
+/* envelope */
+
+.envelope{
+    width:390px;
+    height:255px;
+    max-width:85vw;
+    position:relative;
+    cursor:pointer;
+    perspective:1000px;
+    filter:drop-shadow(0 25px 35px rgba(81,151,177,.16));
+}
+
+.envelope-base{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(145deg,#ffffff,#e8f7fc);
+    border:1px solid #c6e5f0;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.envelope-base::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(35deg,transparent 49.5%,#c8e8f3 50%,transparent 50.5%),
+        linear-gradient(-35deg,transparent 49.5%,#c8e8f3 50%,transparent 50.5%);
+    opacity:.55;
+}
+
+.envelope-flap{
+    position:absolute;
+    z-index:5;
+    top:0;
+    left:0;
+    width:100%;
+    height:68%;
+    background:linear-gradient(145deg,#ffffff,#e0f3fa);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center;
+    transition:transform 1.1s cubic-bezier(.2,.8,.2,1);
+}
+
+.envelope.open .envelope-flap{
+    transform:rotateX(180deg);
+}
+
+.seal{
+    position:absolute;
+    z-index:10;
+    left:50%;
+    top:53%;
+    transform:translate(-50%,-50%);
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#f7fdff;
+    border:1px solid #8dc8da;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#5e94a8;
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    transition:.6s;
+}
+
+.envelope.open .seal{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.4);
+}
+
+.opening-hint{
+    margin-top:32px;
+    color:#779ba8;
+    font-size:9px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    animation:hint 2s infinite;
+}
+
+@keyframes hint{
+    50%{opacity:.35}
+}
+
+/* =========================================
+   MÚSICA
+========================================= */
+
+.music-button{
+    position:fixed;
+    z-index:900;
+    right:25px;
+    top:25px;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    border:1px solid #c2e3ee;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(12px);
+    color:#659bad;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:17px;
+    box-shadow:0 10px 25px rgba(75,145,170,.10);
+}
+
+.music-button.visible{
+    display:flex;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+#content{
+    opacity:0;
+    transition:opacity 1.5s ease;
+}
+
+#content.visible{
+    opacity:1;
+}
+
+.container{
+    width:min(900px,88%);
+    margin:auto;
+}
+
+/* =========================================
+   ABERTURA DA CARTA
+========================================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:100px 0;
+}
+
+.hero-heart{
+    font-size:26px;
+    color:#76b2c5;
+    margin-bottom:32px;
+}
+
+.hero-names{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(55px,8vw,90px);
+    line-height:.9;
+    font-weight:400;
+    color:#405d68;
+}
+
+.hero-names span{
+    display:block;
+    color:#74aec1;
+    font-size:.65em;
+    margin:12px 0;
+    font-style:italic;
+}
+
+.hero-subtitle{
+    margin:40px auto 0;
+    max-width:620px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+    line-height:1.5;
+    color:#718992;
+}
+
+/* =========================================
+   CARTA
+========================================= */
+
+.letter{
+    padding:100px 0 140px;
+}
+
+.text{
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;
+    line-height:1.85;
+    color:#526d78;
+    margin-bottom:40px;
+}
+
+.text.big{
+    font-size:clamp(38px,5vw,63px);
+    line-height:1.05;
+    color:#405d68;
+    margin:90px 0 60px;
+}
+
+.text.center{
+    text-align:center;
+}
+
+.text.italic{
+    font-style:italic;
+    color:#688c99;
+}
+
+.separator{
+    width:70px;
+    height:1px;
+    background:#a9d9e7;
+    margin:80px auto;
+}
+
+/* =========================================
+   PENSADORES
+========================================= */
+
+.thought{
+    margin:90px auto;
+    max-width:720px;
+    text-align:center;
+    padding:45px 35px;
+    position:relative;
+}
+
+.thought::before{
+    content:"“";
+    position:absolute;
+    top:-15px;
+    left:0;
+    font-family:'Cormorant Garamond',serif;
+    font-size:100px;
+    line-height:1;
+    color:#d0edf5;
+}
+
+.thought p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(28px,4vw,43px);
+    line-height:1.25;
+    font-style:italic;
+    color:#6198aa;
+}
+
+.thought span{
+    display:block;
+    margin-top:22px;
+    font-family:'Inter',sans-serif;
+    font-size:8px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:#91aab3;
+}
+
+/* =========================================
+   POLAROID
+========================================= */
+
+.memories{
+    padding:100px 0 150px;
+}
+
+.memories-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.memories-title h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(48px,7vw,76px);
+    font-weight:400;
+    color:#405d68;
+}
+
+.memories-title p{
+    margin-top:18px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    color:#81979f;
+}
+
+/*
+    DUAS COLUNAS.
+    11 FOTOS EM CADA LADO.
+*/
+
+.polaroid-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:65px 55px;
+    max-width:800px;
+    margin:auto;
+}
+
+.polaroid{
+    background:#fff;
+    padding:12px 12px 42px;
+    box-shadow:
+        0 15px 35px rgba(63,119,139,.13),
+        0 2px 5px rgba(63,119,139,.08);
+    position:relative;
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
+}
+
+.polaroid:nth-child(odd){
+    transform:rotate(-1.7deg);
+}
+
+.polaroid:nth-child(even){
+    transform:rotate(1.5deg);
+}
+
+.polaroid:hover{
+    transform:rotate(0) translateY(-10px) scale(1.025);
+    box-shadow:
+        0 25px 50px rgba(63,119,139,.20),
+        0 3px 8px rgba(63,119,139,.10);
+    z-index:5;
+}
+
+.polaroid img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    display:block;
+    filter:saturate(.85);
+}
+
+.polaroid-number{
+    position:absolute;
+    bottom:13px;
+    left:0;
+    width:100%;
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    color:#9bb3bb;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+/* =========================================
+   FINAL
+========================================= */
+
+.final{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:150px 0;
+    background:
+        radial-gradient(circle at center,#edf9fd 0%,transparent 58%);
+}
+
+.final-content{
+    text-align:center;
+}
+
+.final-symbol{
+    color:#74afc2;
+    font-size:30px;
+    margin-bottom:40px;
+}
+
+.final-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(42px,6vw,72px);
+    font-weight:400;
+    line-height:1.05;
+    color:#405d68;
+    margin-bottom:60px;
+}
+
+.final-text{
+    max-width:760px;
+    margin:auto;
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;
+    line-height:1.8;
+    color:#5b737d;
+}
+
+.final-text p{
+    margin-bottom:32px;
+}
+
+.final-text .ending{
+    margin-top:80px;
+    font-size:clamp(30px,4vw,48px);
+    line-height:1.25;
+    color:#639bad;
+    font-style:italic;
+}
+
+.signature{
+    margin-top:65px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:34px;
+    font-style:italic;
+    color:#689aaa;
+}
+
+/* =========================================
+   REVEAL
+========================================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+#lightbox{
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(237,249,253,.96);
+    backdrop-filter:blur(15px);
+    opacity:0;
+    visibility:hidden;
+    transition:.4s;
+    padding:30px;
+}
+
+#lightbox.active{
+    opacity:1;
+    visibility:visible;
+}
+
+#lightbox img{
+    max-width:90vw;
+    max-height:88vh;
+    object-fit:contain;
+    box-shadow:0 30px 80px rgba(50,110,135,.18);
+}
+
+.close{
+    position:absolute;
+    right:30px;
+    top:20px;
+    font-size:40px;
+    color:#6398aa;
+    cursor:pointer;
+}
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media(max-width:700px){
+
+    .envelope{
+        height:220px;
+    }
+
+    .text{
+        font-size:21px;
+    }
+
+    .polaroid-grid{
+        grid-template-columns:1fr 1fr;
+        gap:35px 15px;
+    }
+
+    .polaroid{
+        padding:7px 7px 30px;
+    }
+
+    .polaroid-number{
+        bottom:7px;
+        font-size:11px;
+    }
+}
+
+@media(max-width:480px){
+
+    .container{
+        width:90%;
+    }
+
+    .polaroid-grid{
+        gap:28px 12px;
+    }
+
+    .thought{
+        padding:35px 10px;
+    }
+
+    .thought p{
+        font-size:27px;
+    }
+
+    .music-button{
+        right:15px;
+        top:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     ÁUDIO
+========================================= -->
+
+<audio id="audio" preload="auto" loop>
+    <source src="./m%C3%BAsica.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- =========================================
+     ABERTURA
+========================================= -->
+
+<div id="opening">
+
+    <div class="opening-content">
+
+        <div class="opening-label">
+            carta de lembrança
+        </div>
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-base"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="seal">
+                M ♡ K
+            </div>
+
+        </div>
+
+        <div class="opening-hint">
+            clique para abrir
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     BOTÃO MÚSICA
+========================================= -->
+
+<button class="music-button" id="musicButton">
+    ♫
+</button>
+
+
+<!-- =========================================
+     CONTEÚDO
+========================================= -->
+
+<div id="content">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="container reveal">
+
+            <div class="hero-heart">
+                ♡
+            </div>
+
+            <div class="hero-names">
+                Mel
+                <span>&</span>
+                Kevin
+            </div>
+
+            <div class="hero-subtitle">
+                Eu não sei exatamente onde essa história termina,
+                mas sei que algumas partes dela eu quero guardar.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CARTA -->
+
+    <section class="letter">
+
+        <div class="container">
+
+            <p class="text reveal">
+                Talvez eu nunca consiga colocar tudo aquilo que estou
+                sentindo em palavras perfeitamente. São muitas coisas,
+                muitos pensamentos e muitas lembranças passando pela minha
+                cabeça ao mesmo tempo. Mas, mesmo assim, eu queria deixar
+                isso escrito.
+            </p>
+
+            <p class="text reveal">
+                Quando eu lembro de como tudo começou, lembro que nós nem
+                sempre fomos nós dois. No começo você se aproximou de mim,
+                algumas coisas aconteceram e você acabou vacilando.
+                Naquele momento eu não quis continuar. Eu me afastei,
+                e a vida seguiu.
+            </p>
+
+            <p class="text reveal">
+                O tempo passou. Meses se passaram, e em algum momento nós
+                voltamos a conversar. Foi aos poucos. Uma conversa aqui,
+                outra ali, até que aquela proximidade voltou a existir.
+                E dessa vez foi diferente.
+            </p>
+
+            <p class="text reveal">
+                Nós fomos nos aproximando novamente, até que aquilo que
+                poderia ter ficado apenas como uma história do passado
+                acabou se transformando em algo muito importante para mim.
+            </p>
+
+            <div class="separator"></div>
+
+            <p class="text big reveal">
+                Eu não entrei nisso pela metade.
+            </p>
+
+            <p class="text reveal">
+                Desde o começo, eu me entreguei de verdade. Eu queria estar
+                ali. Queria conversar, cuidar, ouvir, apoiar e viver aquilo
+                que estava acontecendo entre nós.
+            </p>
+
+            <p class="text reveal">
+                Eu sempre tentei te respeitar. Sempre tentei estar do seu
+                lado. Quando você precisava, eu estava ali. Quando as coisas
+                ficavam difíceis, eu tentava entender. Eu confiava em você
+                porque aquilo que eu sentia era verdadeiro.
+            </p>
+
+            <p class="text reveal">
+                E justamente por ter me entregado dessa maneira, cada vez
+                que alguma coisa acontecia, doía muito mais.
+            </p>
+
+
+            <!-- PENSADOR 1 -->
+
+            <div class="thought reveal">
+
+                <p>
+                    “A vida só pode ser compreendida olhando-se para trás;
+                    mas só pode ser vivida olhando-se para frente.”
+                </p>
+
+                <span>
+                    Søren Kierkegaard
+                </span>
+
+            </div>
+
+
+            <p class="text reveal">
+                Vieram os primeiros erros. Depois vieram outros.
+                E eu perdoei.
+            </p>
+
+            <p class="text reveal">
+                Eu perdoei porque gostava de você. Perdoei porque acreditava
+                nas suas palavras. Perdoei porque queria acreditar que aquilo
+                tinha sido um erro e que não voltaria a acontecer.
+            </p>
+
+            <p class="text reveal">
+                Quando aconteceu novamente, eu tentei outra vez.
+                A confiança que tinha sido quebrada precisava ser
+                reconstruída, e eu estava disposta a tentar reconstruí-la.
+            </p>
+
+            <p class="text reveal">
+                Eu acreditava nas promessas. Acreditava quando você dizia
+                que seria diferente. E, mesmo machucada, eu escolhia tentar.
+            </p>
+
+            <p class="text big center reveal">
+                Porque eu realmente queria que nós desse certo.
+            </p>
+
+
+            <!-- PENSADOR 2 -->
+
+            <div class="thought reveal">
+
+                <p>
+                    “Não há nada permanente, exceto a mudança.”
+                </p>
+
+                <span>
+                    Heráclito
+                </span>
+
+            </div>
+
+
+            <p class="text reveal">
+                Talvez seja por isso que agora tudo esteja tão confuso.
+                Porque eu não consigo simplesmente apagar aquilo que senti.
+                Ainda existe carinho. Ainda existem sentimentos.
+                Ainda existem lembranças boas.
+            </p>
+
+            <p class="text reveal">
+                Mas também existem as coisas que aconteceram.
+                Existem as promessas que não foram suficientes.
+                Existem as vezes em que eu precisei começar novamente
+                a confiar.
+            </p>
+
+            <p class="text reveal">
+                E então aconteceu mais uma vez.
+            </p>
+
+            <p class="text reveal">
+                Depois de tantas oportunidades, depois de tantas conversas,
+                depois de eu tentar acreditar novamente, eu me encontrei
+                outra vez diante da mesma sensação.
+            </p>
+
+            <p class="text reveal">
+                E dessa vez eu não consigo simplesmente fingir que está tudo
+                bem.
+            </p>
+
+            <div class="separator"></div>
+
+            <p class="text big reveal">
+                Eu ainda gosto de você.
+            </p>
+
+            <p class="text reveal">
+                Essa talvez seja uma das coisas mais difíceis de admitir.
+                Porque seria muito mais fácil se eu simplesmente tivesse
+                parado de sentir.
+            </p>
+
+            <p class="text reveal">
+                Meu coração ainda lembra dos momentos bons.
+                Lembra de quando nós estávamos bem, das conversas,
+                das brincadeiras, do carinho e de quando parecia que
+                finalmente estávamos conseguindo construir alguma coisa
+                bonita entre nós.
+            </p>
+
+            <p class="text reveal">
+                Uma parte de mim ainda gostaria de acreditar em mais uma
+                oportunidade.
+            </p>
+
+            <p class="text reveal">
+                Mas existe outra parte que olha para tudo que aconteceu
+                e pergunta se mais uma chance realmente seria diferente.
+            </p>
+
+
+            <!-- PENSADOR 3 -->
+
+            <div class="thought reveal">
+
+                <p>
+                    “O coração tem razões que a própria razão desconhece.”
+                </p>
+
+                <span>
+                    Blaise Pascal
+                </span>
+
+            </div>
+
+
+            <p class="text reveal">
+                Talvez seja exatamente isso que esteja acontecendo comigo.
+                Meu coração quer acreditar em você, enquanto minha cabeça
+                tenta lembrar de tudo aquilo que já aconteceu.
+            </p>
+
+            <p class="text reveal">
+                Eu não quero tomar uma decisão apenas porque estou com
+                saudade. Também não quero tomar uma decisão apenas porque
+                estou machucada.
+            </p>
+
+            <p class="text reveal">
+                Eu queria conseguir enxergar tudo com clareza.
+            </p>
+
+            <p class="text reveal">
+                Porque amar alguém não deveria significar esquecer de si
+                mesma. Não deveria significar aceitar qualquer coisa apenas
+                pelo medo de perder aquela pessoa.
+            </p>
+
+            <p class="text reveal">
+                Eu queria que as chances que eu dei tivessem sido usadas
+                para mudar aquilo que estava me machucando.
+            </p>
+
+            <p class="text reveal">
+                Eu queria que cada promessa tivesse vindo acompanhada de
+                atitudes. Queria que cada pedido de desculpas tivesse sido
+                seguido por uma mudança verdadeira.
+            </p>
+
+            <p class="text center big reveal">
+                Porque palavras conseguem pedir perdão.
+                Atitudes são aquilo que conseguem reconstruir a confiança.
+            </p>
+
+
+            <!-- PENSADOR 4 -->
+
+            <div class="thought reveal">
+
+                <p>
+                    “A memória é o diário que todos carregamos conosco.”
+                </p>
+
+                <span>
+                    Oscar Wilde
+                </span>
+
+            </div>
+
+
+            <p class="text reveal">
+                E é justamente por isso que eu quero guardar algumas coisas.
+            </p>
+
+            <p class="text reveal">
+                Não quero que as lembranças boas sejam apagadas só porque
+                o final ficou doloroso.
+            </p>
+
+            <p class="text reveal">
+                Você foi importante para mim.
+            </p>
+
+            <p class="text reveal">
+                Muito mais do que talvez eu consiga explicar.
+            </p>
+
+            <p class="text reveal">
+                Obrigada por todo o tempo que você esteve comigo.
+                Obrigada pelas vezes em que me ajudou, pelas conversas,
+                pelos momentos em que esteve presente e por todas as coisas
+                boas que você também trouxe para a minha vida.
+            </p>
+
+            <p class="text reveal">
+                Eu não quero olhar para tudo que vivemos e enxergar apenas
+                os erros. Existiram momentos bons. Momentos que foram
+                verdadeiros para mim e que eu vou guardar.
+            </p>
+
+            <p class="text big reveal">
+                O que foi bonito também aconteceu.
+            </p>
+
+            <p class="text reveal">
+                E ninguém consegue tirar isso de mim.
+            </p>
+
+            <p class="text reveal">
+                Talvez o futuro ainda nos reserve alguma coisa.
+                Talvez não.
+            </p>
+
+            <p class="text reveal">
+                Eu realmente não sei.
+            </p>
+
+            <p class="text reveal">
+                Não sei se nós vamos conseguir superar tudo isso.
+                Não sei se vamos conseguir reconstruir o que foi quebrado.
+                Não sei se um dia vamos olhar para tudo isso como apenas
+                uma fase difícil.
+            </p>
+
+            <p class="text reveal">
+                Também não sei se, depois de tantas chances, talvez tenha
+                chegado o momento de aceitar que algumas histórias mudam
+                de forma.
+            </p>
+
+            <p class="text reveal">
+                O que eu sei é que eu tentei.
+            </p>
+
+            <p class="text reveal">
+                Eu dei chances porque queria ficar.
+                Perdoei porque queria ficar.
+                Acreditei porque queria ficar.
+            </p>
+
+            <p class="text reveal">
+                E cada vez que eu fazia isso, eu esperava que aquela
+                oportunidade fosse cuidada.
+            </p>
+
+            <p class="text center big reveal">
+                Eu só queria que dessa vez fosse diferente.
+            </p>
+
+            <p class="text reveal">
+                Talvez seja por isso que eu ainda não consiga dizer
+                exatamente qual será o fim disso tudo.
+            </p>
+
+            <p class="text reveal">
+                Eu ainda tenho sentimentos.
+                Ainda tenho lembranças.
+                Ainda tenho carinho.
+            </p>
+
+            <p class="text reveal">
+                Mas também tenho tudo aquilo que aprendi com cada vez
+                que precisei começar a confiar novamente.
+            </p>
+
+            <div class="separator"></div>
+
+            <p class="text big center reveal">
+                E talvez, por enquanto, eu só precise aceitar que não tenho
+                todas as respostas.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         MEMÓRIAS
+    ========================================= -->
+
+    <section class="memories">
+
+        <div class="container">
+
+            <div class="memories-title reveal">
+
+                <h2>
+                    Nossas lembranças
+                </h2>
+
+                <p>
+                    Algumas coisas merecem permanecer.
+                </p>
+
+            </div>
+
+            <div class="polaroid-grid">
+
+                <div class="polaroid reveal">
+                    <img src="foto1.png">
+                    <div class="polaroid-number">01</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto2.png">
+                    <div class="polaroid-number">02</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto3.png">
+                    <div class="polaroid-number">03</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto4.png">
+                    <div class="polaroid-number">04</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto5.png">
+                    <div class="polaroid-number">05</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto6.png">
+                    <div class="polaroid-number">06</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto7.png">
+                    <div class="polaroid-number">07</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto8.png">
+                    <div class="polaroid-number">08</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto9.png">
+                    <div class="polaroid-number">09</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto10.png">
+                    <div class="polaroid-number">10</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto11.png">
+                    <div class="polaroid-number">11</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto12.png">
+                    <div class="polaroid-number">12</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto13.png">
+                    <div class="polaroid-number">13</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto14.png">
+                    <div class="polaroid-number">14</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto15.png">
+                    <div class="polaroid-number">15</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto16.png">
+                    <div class="polaroid-number">16</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto17.png">
+                    <div class="polaroid-number">17</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto18.png">
+                    <div class="polaroid-number">18</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto19.png">
+                    <div class="polaroid-number">19</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto20.png">
+                    <div class="polaroid-number">20</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto21.png">
+                    <div class="polaroid-number">21</div>
+                </div>
+
+                <div class="polaroid reveal">
+                    <img src="foto22.png">
+                    <div class="polaroid-number">22</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FINAL
+    ========================================= -->
+
+    <section class="final">
+
+        <div class="container">
+
+            <div class="final-content reveal">
+
+                <div class="final-symbol">
+                    ♡
+                </div>
+
+                <h2 class="final-title">
+                    Eu ainda não sei<br>
+                    qual é o nosso futuro.
+                </h2>
+
+                <div class="final-text">
+
+                    <p>
+                        Talvez nós ainda tenhamos um caminho para seguir
+                        juntos. Talvez exista uma maneira de reconstruir
+                        aquilo que foi quebrado e fazer com que tudo isso
+                        se transforme em uma história diferente.
+                    </p>
+
+                    <p>
+                        Mas eu também preciso aceitar que não sei se isso
+                        vai acontecer.
+                    </p>
+
+                    <p>
+                        Eu já dei muitas chances. Todas elas foram dadas
+                        porque eu queria que nós continuássemos. Eu queria
+                        acreditar que cada nova oportunidade seria diferente
+                        da anterior, que as coisas seriam cuidadas e que eu
+                        não precisaria sentir novamente aquilo que senti.
+                    </p>
+
+                    <p>
+                        Só que uma chance precisa ser aproveitada.
+                        Uma promessa precisa virar atitude.
+                        E uma confiança quebrada precisa ser tratada com
+                        cuidado para conseguir existir novamente.
+                    </p>
+
+                    <p>
+                        Eu não sei se consigo oferecer mais uma oportunidade
+                        sem saber se dessa vez ela realmente seria diferente.
+                    </p>
+
+                    <p>
+                        E talvez seja por isso que eu ainda não consiga
+                        dizer adeus completamente.
+                    </p>
+
+                    <p>
+                        Porque uma parte de mim ainda ama.
+                        Outra parte de mim lembra.
+                        E outra simplesmente está cansada.
+                    </p>
+
+                    <p class="ending">
+                        Eu não sei onde essa história termina.
+                        Mas sei que aquilo que nós vivemos foi real para mim,
+                        e que algumas dessas lembranças vão permanecer,
+                        independentemente do que acontecer daqui para frente.
+                    </p>
+
+                    <div class="signature">
+                        Mel
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- =========================================
+     LIGHTBOX
+========================================= -->
+
+<div id="lightbox">
+
+    <div class="close" id="close">
+        ×
+    </div>
+
+    <img id="lightbox-image" src="">
+
+</div>
+
+
+<script>
+
+/* =========================================
+   ABERTURA + MÚSICA
+========================================= */
+
+const envelope = document.getElementById("envelope");
+const opening = document.getElementById("opening");
+const content = document.getElementById("content");
+
+const audio = document.getElementById("audio");
+const musicButton = document.getElementById("musicButton");
+
+let musicStarted = false;
+
+envelope.addEventListener("click", async function(){
+
+    if(envelope.classList.contains("open")){
+        return;
+    }
+
+    envelope.classList.add("open");
+
+    /*
+        O navegador permite iniciar áudio quando
+        play() é chamado diretamente após uma
+        interação do usuário.
+
+        O arquivo usa URL codificada para que
+        "música.mp3" funcione mesmo com o acento.
+    */
+
+    audio.volume = 0.65;
+
+    try{
+
+        await audio.play();
+
+        musicStarted = true;
+        musicButton.classList.add("visible");
+        musicButton.innerHTML = "♫";
+
+    }catch(error){
+
+        console.warn("O navegador bloqueou o áudio:",error);
+
+        /*
+            Se o navegador bloquear por alguma razão,
+            o botão continua disponível para iniciar
+            a música manualmente.
+        */
+
+        musicButton.classList.add("visible");
+        musicButton.innerHTML = "▶";
+
+    }
+
+    setTimeout(function(){
+
+        opening.classList.add("hidden");
+        content.classList.add("visible");
+
+        window.scrollTo({
+            top:0,
+            behavior:"instant"
+        });
+
+    },1100);
+
+});
+
+
+/* =========================================
+   BOTÃO DA MÚSICA
+========================================= */
+
+musicButton.addEventListener("click",function(){
+
+    if(audio.paused){
+
+        audio.play()
+        .then(function(){
+
+            musicButton.innerHTML="♫";
+
+        })
+        .catch(function(error){
+
+            console.log(error);
+
+        });
+
+    }else{
+
+        audio.pause();
+        musicButton.innerHTML="▶";
+
+    }
+
+});
+
+
+/* =========================================
+   ANIMAÇÕES
+========================================= */
+
+const observer = new IntersectionObserver(function(entries){
+
+    entries.forEach(function(entry){
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+},{
+    threshold:.12
+});
+
+document.querySelectorAll(".reveal").forEach(function(element){
+
+    observer.observe(element);
+
+});
+
+
+/* =========================================
+   LIGHTBOX DAS POLAROIDS
+========================================= */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const closeButton = document.getElementById("close");
+
+document.querySelectorAll(".polaroid img").forEach(function(image){
+
+    image.addEventListener("click",function(){
+
+        lightboxImage.src = image.src;
+
+        lightbox.classList.add("active");
+
+    });
+
+});
+
+closeButton.addEventListener("click",function(){
+
+    lightbox.classList.remove("active");
+
+});
+
+lightbox.addEventListener("click",function(event){
+
+    if(event.target === lightbox){
+
+        lightbox.classList.remove("active");
+
+    }
+
+});
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key === "Escape"){
+
+        lightbox.classList.remove("active");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
